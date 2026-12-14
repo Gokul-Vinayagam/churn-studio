@@ -57,8 +57,10 @@ See the exact commands in [README.md](../README.md).
 
 The workflow uses read-only permissions, fixed action commits and no user-provided
 secrets. A manual `workflow_dispatch` input enables the separate Chromium smoke job.
-Hosted Actions have not run. Local execution of the commands is not a hosted-run
-claim, and the optional browser job remains unverified until it actually executes.
+The [first hosted Actions run](https://github.com/Gokul-Vinayagam/churn-studio/actions/runs/49326468467)
+passed on commit `37c4b5b`: 56 tests, 90.93% core coverage, repository validation,
+offline artifact checks and HTTP startup. The optional browser job was skipped
+and remains unverified.
 
 Historical logs/XML mentioned in the original audit remain in the separately
 preserved final ZIP. They were omitted from the repository copy; current generated
@@ -69,7 +71,7 @@ this workspace cannot start a socket-based Jupyter kernel. The saved notebook ha
 execution counts and five generated image outputs. It can be re-executed with a
 standard Jupyter kernel elsewhere using `python scripts/build_analysis.py`.
 
-Docker build and GitHub-hosted workflow runs are not part of verified evidence.
+Docker build is not part of verified evidence.
 Public deployment was deliberately optional; there is no deployed URL to test.
 
 ## Final independent release audit

@@ -31,3 +31,13 @@ do not commit those local URI changes.
 Validation retains the release's limitations: AppTest is not Chrome acceptance;
 Docker, Windows and hosted deployment are unverified. GitHub Actions status must be
 read from the actual remote run after pushing, not inferred from local tests.
+
+## Hosted verification
+
+The [first GitHub Actions run](https://github.com/Gokul-Vinayagam/churn-studio/actions/runs/49326468467)
+succeeded on commit `37c4b5b`: 56 tests passed, 90.93% core coverage, repository
+validation, offline artifact checks and HTTP startup passed. The optional browser
+job was skipped. All 169 repository files were verified against the local Git tree.
+The repository is private; no release or deployment was published. A subsequent
+documentation-only correction fixes the README model-table separator and records
+this hosted evidence without changing application code or trained artifacts.

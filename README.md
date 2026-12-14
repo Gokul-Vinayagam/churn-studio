@@ -7,8 +7,9 @@ explain predictions in one Python application.
 
 **READY WITH DOCUMENTED LIMITATIONS.** The audited release passed 56 automated tests
 with 91% core coverage. Real Chrome visual acceptance remains blocked by unavailable
-browser infrastructure. Docker execution, hosted GitHub Actions and Streamlit
-Community Cloud deployment have **not** been verified. See the
+browser infrastructure. Docker execution and Streamlit Community Cloud deployment
+have **not** been verified. The first hosted GitHub Actions run passed; see
+[Tests and CI](#tests-and-ci) for evidence. See the
 [release audit](docs/FINAL_RELEASE_AUDIT.md) and
 [repository preparation report](docs/REPOSITORY_PREPARATION.md).
 
@@ -124,7 +125,7 @@ on **1,409 held-out rows**. The stratified split is 4,225 training / 1,409 valid
 validation F2, not the test scores below.
 
 | Model | ROC-AUC | AP (PR-AUC) | Accuracy | Precision | Recall | F1 | Brier | Threshold |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
 | Logistic Regression | 0.8431 | 0.6354 | 0.6579 | 0.4328 | 0.9305 | 0.5908 | 0.1377 | 0.13 |
 | Random Forest | 0.8426 | 0.6469 | 0.6856 | 0.4525 | 0.8797 | 0.5976 | 0.1374 | 0.14 |
 | **XGBoost — selected** | **0.8436** | **0.6604** | 0.6806 | 0.4479 | 0.8743 | 0.5924 | 0.1377 | 0.14 |
@@ -187,8 +188,10 @@ models and never replace the bundled artifacts. **AppTest is not Chrome testing.
 
 [CI](.github/workflows/test.yml) uses Python 3.12, validates configuration and artifacts,
 runs tests and startup checks, and retains coverage/JUnit results. It requires no
-user-provided secrets or paid service. Hosted GitHub execution has not run. The
-existing real Chromium smoke script remains a separate manual CI option; it covers
+user-provided secrets or paid service. The [first hosted run](https://github.com/Gokul-Vinayagam/churn-studio/actions/runs/49326468467)
+passed on commit `37c4b5b`: 56 tests, 90.93% core coverage, repository validation,
+offline artifact checks and HTTP startup. The optional browser job was skipped.
+The existing real Chromium smoke script remains a separate manual CI option; it covers
 only part of the complete browser acceptance plan. See [testing](docs/TESTING.md).
 
 ## Persistence, Docker and deployment

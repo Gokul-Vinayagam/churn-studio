@@ -1,0 +1,1 @@
+{"seed":42,"test_fraction":0.2,"validation_fraction_of_remaining":0.25,"cv_folds":3,"selection_metric":"validation_average_precision","threshold_objective":"F2","calibration":"sigmoid CV on training; accepted if validation Brier improves by at least 0.001","global_shap_rows":60,"background_rows":40}

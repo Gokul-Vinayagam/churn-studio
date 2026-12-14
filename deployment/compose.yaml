@@ -1,0 +1,13 @@
+services:
+  churn:
+    build:
+      context: ..
+    ports:
+      - "127.0.0.1:8501:8501"
+    volumes:
+      - churn-data:/app/database
+    environment:
+      CHURN_READ_ONLY: "false"
+    restart: unless-stopped
+volumes:
+  churn-data:

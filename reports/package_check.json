@@ -1,0 +1,10 @@
+{
+  "archive_extraction": "passed",
+  "relocated_root": "passed",
+  "network_disabled_inference": "passed",
+  "batch_rows": 15,
+  "shap_additivity": "passed",
+  "global_shap_version": "passed",
+  "sqlite_reopen_and_backup": "passed",
+  "mlflow_relocation": "passed"
+}

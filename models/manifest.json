@@ -1,0 +1,6 @@
+{
+  "logistic_regression.joblib": "226180e301f8733619773117a3b3c3a0290c3bcca5b9868c5644688d4f29b004",
+  "random_forest.joblib": "41cac124e38ccfb212e62752331e2f656be34f229ff048ca47970122cbf84484",
+  "xgboost.joblib": "f46b9373b4ca32fa6c84eb25f87e3d76a1b823656ec5bddd44926209d0fb623a",
+  "metadata.json": "e0ef7d5b46d8d803cb8a40404ce1a7696c5a64b98358c67b94248c3ce7457e91"
+}

@@ -1,0 +1,8 @@
+* text=auto eol=lf
+*.csv -text
+*.joblib binary
+*.npz binary
+*.png binary
+run.bat -text
+# Two trailing spaces are a deliberate Markdown line break in the audited docs.
+*.md whitespace=-blank-at-eol

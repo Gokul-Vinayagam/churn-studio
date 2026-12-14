@@ -1,0 +1,15 @@
+{
+  "seven_pages_rendered": [
+    "Executive Dashboard",
+    "Individual Prediction",
+    "Batch Prediction",
+    "Explainable AI",
+    "Model Performance",
+    "Prediction History",
+    "Model Monitoring"
+  ],
+  "runtime_only_individual_prediction_and_shap": "passed",
+  "public_demo_history_disabled": "passed",
+  "pytest_installed": false,
+  "no_system_site_packages": true
+}

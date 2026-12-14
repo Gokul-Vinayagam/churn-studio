@@ -1,0 +1,17 @@
+{
+  "status": "blocked",
+  "completed_checks": [
+    {
+      "check": "Streamlit HTTP health /_stcore/health",
+      "status": "passed",
+      "body": "ok"
+    }
+  ],
+  "blocked_checks": [
+    "Chromium UI flows",
+    "file-picker and browser download integration",
+    "390px mobile layout"
+  ],
+  "reason": "The system Chromium launcher has no browser binary. Playwright browser download returned HTTP 403 Site Unavailable. The remote cloud browser could not access the workspace loopback server.",
+  "alternative_verified": "Streamlit AppTest covers all seven pages, individual and batch actions, SHAP, save, delete and backup. File-uploader input is injected in-process; it is not a real browser picker."
+}

@@ -1,0 +1,14 @@
+artifact_uri: ./mlruns/584337462925270648/07647607613d4cc991b332c8bff3332f/artifacts
+end_time: 1797206966569
+entry_point_name: ''
+experiment_id: '584337462925270648'
+lifecycle_stage: active
+run_id: 07647607613d4cc991b332c8bff3332f
+run_name: Random Forest
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1797206966552
+status: 3
+tags: []
+user_id: agent

@@ -1,0 +1,10 @@
+{
+  "source": "https://github.com/IBM/telco-customer-churn-on-icp4d",
+  "download_url": "https://raw.githubusercontent.com/IBM/telco-customer-churn-on-icp4d/master/data/Telco-Customer-Churn.csv",
+  "retrieved_utc": "2026-12-14",
+  "sha256": "16320c9c1ec72448db59aa0a26a0b95401046bef5d02fd3aeb906448e3055e91",
+  "rows": 7043,
+  "columns": 21,
+  "license": "IBM repository Apache-2.0; see data/IBM-LICENSE",
+  "description": "Public fictional Telco customer sample; not real private customer data."
+}

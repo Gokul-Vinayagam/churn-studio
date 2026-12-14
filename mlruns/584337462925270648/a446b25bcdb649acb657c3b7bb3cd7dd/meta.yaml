@@ -1,0 +1,14 @@
+artifact_uri: ./mlruns/584337462925270648/a446b25bcdb649acb657c3b7bb3cd7dd/artifacts
+end_time: 1797206966194
+entry_point_name: ''
+experiment_id: '584337462925270648'
+lifecycle_stage: active
+run_id: a446b25bcdb649acb657c3b7bb3cd7dd
+run_name: Logistic Regression
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1797206966187
+status: 3
+tags: []
+user_id: agent

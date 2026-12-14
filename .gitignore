@@ -1,0 +1,65 @@
+# Environments, caches and generated output
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+.coverage*
+htmlcov/
+build/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+# Customer data and backups
+*.db
+*.db-*
+*.sqlite
+*.sqlite-*
+*.sqlite3
+*.sqlite3-*
+*.bak
+*.backup
+uploads/
+exports/
+backups/
+private/
+data/private/
+database/*
+!database/README.md
+data/raw/*
+!data/raw/telco.csv
+data/samples/*
+!data/samples/batch_template.csv
+# Reproducible CI output
+reports/ci/
+reports/*.xml
+reports/audit-runtime-freeze.txt
+# Only the three audited MLflow runs
+mlruns/*
+!mlruns/0/
+!mlruns/584337462925270648/
+mlruns/0/*
+!mlruns/0/meta.yaml
+mlruns/584337462925270648/*
+!mlruns/584337462925270648/meta.yaml
+!mlruns/584337462925270648/07647607613d4cc991b332c8bff3332f/
+!mlruns/584337462925270648/a446b25bcdb649acb657c3b7bb3cd7dd/
+!mlruns/584337462925270648/ef60d1bc89e648ada7903bd3f2bfe8db/
+# Release archives live separately
+*.zip

@@ -1,0 +1,84 @@
+# Testing and acceptance scope
+
+Run `pytest --cov=churn --cov-report=term-missing` from the repository root.
+The suite uses temporary databases; test customer records never enter the shipped
+database. The full training smoke test writes models/reports to a temporary folder
+and uses the small training grid; it does not replace the final shipped models.
+The final models were trained with the full documented grid before evaluation.
+
+## Layers
+
+1. Data tests assert exact IBM counts, blanks, duplicates, categorical domains,
+   cross-field dependencies, finite numeric ranges, strict headers, byte/row caps,
+   missing targets/features and formula-safe CSV export.
+2. Model tests exercise real training for all algorithms, full orchestration,
+   split disjointness/stratification, imputer state isolation, manifest checks,
+   offline inference and batch/individual equivalence.
+3. Explanation tests check that calibrated probability equals the SHAP baseline
+   plus contributions and that global reports bind to the same model version.
+4. Storage tests cover SQL injection attempts, literal searches, concurrent saves,
+   atomic rollback, persistent reopen, filtering/deletion, and backups including WAL.
+5. Monitoring tests compare identical distributions (zero PSI) and deliberate
+   categorical/numeric shifts.
+6. Streamlit AppTest renders all seven modules. It clicks individual prediction,
+   computes explanations, saves history, scores a 15-row batch, rejects malformed
+   batches, clears stale output, exports backup state and deletes selected records.
+   A BytesIO upload substitutes for the uploader because AppTest lacks a file
+   setter; all subsequent application code is real.
+7. `scripts/browser_smoke.py` starts an isolated app server and checks health,
+   browser rendering, real upload/download, history search and mobile overflow.
+   This layer was blocked by unavailable Chromium in the delivery environment.
+   The HTTP health check passed. The script remains a manually selected CI job;
+   it does not run on ordinary pushes/PRs and does not cover the full 14-item
+   browser acceptance checklist.
+
+## Reproduction
+
+```sh
+pip install -r requirements-dev.txt
+pip install -e . --no-deps
+pytest --cov=churn --cov-report=term-missing
+pip install playwright==1.62.0
+python -m playwright install chromium
+python scripts/browser_smoke.py
+```
+
+Set `CHURN_CHROMIUM_PATH` only when using an already installed supported Chromium
+binary. Leave it unset for Playwright's downloaded browser. The browser test does
+not claim success when startup or browser launch fails.
+
+## Repository CI
+
+The Python 3.12 job installs `requirements-dev.txt`, checks dependencies, validates
+configuration/documentation and audited hashes, runs all tests with a 90% core
+coverage floor, and verifies offline artifacts plus HTTP startup. XML, HTML and
+JUnit output goes to ignored `reports/ci/` and is retained as a workflow artifact.
+See the exact commands in [README.md](../README.md).
+
+The workflow uses read-only permissions, fixed action commits and no user-provided
+secrets. A manual `workflow_dispatch` input enables the separate Chromium smoke job.
+Hosted Actions have not run. Local execution of the commands is not a hosted-run
+claim, and the optional browser job remains unverified until it actually executes.
+
+Historical logs/XML mentioned in the original audit remain in the separately
+preserved final ZIP. They were omitted from the repository copy; current generated
+results belong in `reports/ci/`. See [reports/README.md](../reports/README.md).
+
+Notebook code was actually executed in-process with captured rich output because
+this workspace cannot start a socket-based Jupyter kernel. The saved notebook has
+execution counts and five generated image outputs. It can be re-executed with a
+standard Jupyter kernel elsewhere using `python scripts/build_analysis.py`.
+
+Docker build and GitHub-hosted workflow runs are not part of verified evidence.
+Public deployment was deliberately optional; there is no deployed URL to test.
+
+## Final independent release audit
+
+The final clean-environment suite passes 56 tests. Added checks reproduce and fix
+CSV ID coercion (including leading zeros and the literal ID NA), normalize SHAP
+inputs consistently with prediction, restore a backup to a writable database, and
+load models and explain predictions while network connections are blocked.
+`python scripts/release_check.py` independently verifies all three stored metric
+reports, artifact checksums, offline inference, SHAP, restore and HTTP startup.
+Use `--launcher` to exercise `bash run.sh`, including first-time setup.
+See `FINAL_RELEASE_AUDIT.md` for evidence and remaining limitations.

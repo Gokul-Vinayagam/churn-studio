@@ -1,0 +1,14 @@
+artifact_uri: ./mlruns/584337462925270648/ef60d1bc89e648ada7903bd3f2bfe8db/artifacts
+end_time: 1797206966603
+entry_point_name: ''
+experiment_id: '584337462925270648'
+lifecycle_stage: active
+run_id: ef60d1bc89e648ada7903bd3f2bfe8db
+run_name: XGBoost
+source_name: ''
+source_type: 4
+source_version: ''
+start_time: 1797206966598
+status: 3
+tags: []
+user_id: agent

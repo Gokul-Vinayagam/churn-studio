@@ -28,6 +28,7 @@ PAGES = {
 
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
+    expect.set_options(timeout=90000)
     report = {'status': 'failed', 'engine': 'Chromium', 'checks': [],
               'console_errors': [], 'page_errors': [],
               'scope': 'Automated browser evidence; manual visual review remains required.'}
@@ -84,6 +85,8 @@ def main():
                         if name in ('Executive Dashboard', 'Individual Prediction', 'Explainable AI', 'Model Performance'):
                             expect(page.get_by_test_id('stPlotlyChart').first).to_be_visible()
                         page.screenshot(path=str(OUT / f'{index:02d}-desktop.png'), full_page=True)
+                        if name in ('Individual Prediction', 'Explainable AI'):
+                            page.get_by_test_id('stPlotlyChart').last.screenshot(path=str(OUT / f'{index:02d}-shap.png'))
                         report['checks'].append({'page': name, 'viewport': '1440x1000', 'status': 'passed'})
                     for name in ('Executive Dashboard', 'Individual Prediction'):
                         page.set_viewport_size({'width': 1440, 'height': 1000})

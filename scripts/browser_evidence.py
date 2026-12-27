@@ -84,15 +84,27 @@ def main():
                         expect(page.get_by_test_id('stException')).to_have_count(0)
                         if name in ('Executive Dashboard', 'Individual Prediction', 'Explainable AI', 'Model Performance'):
                             expect(page.get_by_test_id('stPlotlyChart').first).to_be_visible()
+                        page.get_by_test_id('stMain').evaluate('(el) => el.scrollTop = 0')
                         page.screenshot(path=str(OUT / f'{index:02d}-desktop.png'), full_page=True)
                         if name in ('Individual Prediction', 'Explainable AI'):
-                            page.get_by_test_id('stPlotlyChart').last.screenshot(path=str(OUT / f'{index:02d}-shap.png'))
+                            plot = page.get_by_test_id('stPlotlyChart').last
+                            plot.scroll_into_view_if_needed()
+                            page.get_by_test_id('stMain').evaluate('(el) => el.scrollTop = Math.max(0, el.scrollTop - 100)')
+                            plot.screenshot(path=str(OUT / f'{index:02d}-shap.png'))
                         report['checks'].append({'page': name, 'viewport': '1440x1000', 'status': 'passed'})
                     for name in ('Executive Dashboard', 'Individual Prediction'):
-                        page.set_viewport_size({'width': 1440, 'height': 1000})
+                        page = browser.new_page(viewport={'width': 1440, 'height': 1000})
+                        page.set_default_timeout(90000)
+                        page.on('pageerror', lambda error: report['page_errors'].append(str(error)))
+                        page.on('console', lambda msg: report['console_errors'].append(msg.text) if msg.type == 'error' else None)
+                        page.goto(url)
                         page.get_by_text(name, exact=True).click()
                         expect(page.get_by_role('heading', name=PAGES[name], exact=True)).to_be_visible()
+                        page.get_by_test_id('stSidebarCollapseButton').get_by_role('button').click()
+                        expect(page.get_by_test_id('stSidebar')).to_have_attribute('aria-expanded', 'false')
                         page.set_viewport_size({'width': 390, 'height': 844})
+                        page.wait_for_function("document.querySelector('[data-testid=stSidebar]').getBoundingClientRect().right <= 1")
+                        page.get_by_test_id('stMain').evaluate('(el) => el.scrollTop = 0')
                         expect(page.get_by_role('heading', name=PAGES[name], exact=True)).to_be_visible()
                         assert not page.evaluate('document.documentElement.scrollWidth > innerWidth + 2'), name
                         page.screenshot(path=str(OUT / f'{name.lower().replace(" ", "-")}-mobile.png'), full_page=True)

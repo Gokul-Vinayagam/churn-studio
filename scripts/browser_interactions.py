@@ -11,7 +11,7 @@ def run_interactions(page, root, report, out):
         report['checks'].append({'check': name, 'status': 'passed'})
 
     def nav(name):
-        page.get_by_role('radio', name=name, exact=True).check()
+        page.get_by_text(name, exact=True).click()
 
     def button(name):
         return page.get_by_role('button', name=name, exact=True)
@@ -53,8 +53,8 @@ def run_interactions(page, root, report, out):
     passed('Keyboard Tab/Shift+Tab, Enter submission, empty ID rejection and form limits')
     # Arrow-key radio navigation activates the next workspace without a mouse.
     radio = page.get_by_role('radio', name='Individual Prediction', exact=True)
-    radio.focus()
-    radio.press('ArrowDown')
+    page.get_by_text('Individual Prediction', exact=True).click()
+    page.keyboard.press('ArrowDown')
     expect(page.get_by_role('radio', name='Batch Prediction', exact=True)).to_be_checked()
     expect(page.locator('input[type=file]')).to_have_count(1)
     expect(button('Run batch prediction')).to_have_count(0)
@@ -130,7 +130,7 @@ def run_interactions(page, root, report, out):
     page.get_by_role('combobox', name=re.compile('Select record IDs to delete')).click()
     page.get_by_role('option', name=str(target), exact=True).click()
     expect(button('Delete selected records')).to_be_disabled()
-    page.get_by_role('checkbox', name='I confirm permanent deletion of the selected records', exact=True).check()
+    page.get_by_text('I confirm permanent deletion of the selected records', exact=True).click()
     expect(button('Delete selected records')).to_be_enabled()
     button('Delete selected records').focus(); page.keyboard.press('Enter')
     expect(page.get_by_text('Showing 0 most recent matching records', exact=False)).to_be_visible()

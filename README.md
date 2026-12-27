@@ -6,8 +6,9 @@ Explore a public telecom benchmark, score individual customers or CSV batches, a
 explain predictions in one Python application.
 
 **READY WITH DOCUMENTED LIMITATIONS.** The audited release passed 56 automated tests
-with 91% core coverage. Real Chrome visual acceptance remains blocked by unavailable
-browser infrastructure. Docker execution and Streamlit Community Cloud deployment
+with 91% core coverage. Real Chromium smoke tests now pass on GitHub-hosted
+runners. Full manual browser acceptance remains incomplete; see
+[browser verification](docs/BROWSER_VERIFICATION.md) for the exact scope. Docker execution and Streamlit Community Cloud deployment
 have **not** been verified. The first hosted GitHub Actions run passed; see
 [Tests and CI](#tests-and-ci) for evidence. See the
 [release audit](docs/FINAL_RELEASE_AUDIT.md) and
@@ -16,7 +17,14 @@ have **not** been verified. The first hosted GitHub Actions run passed; see
 The public dataset, three trained pipelines and explanation artifacts are bundled.
 No retraining, API keys, paid services, external AI inference or cloud database is
 needed. Installation needs internet; normal local use works offline afterward.
-No screenshots, live-demo links or CI badges are presented without genuine evidence.
+The screenshot below is captured from the real application using fictional sample
+data. Follow the [three-minute walkthrough](docs/DEMO_WALKTHROUGH.md) to reproduce it.
+
+![Churn Studio executive dashboard](docs/images/executive-dashboard.png)
+
+[View a genuine SHAP explanation](docs/images/shap-explanation.png) ·
+[Mobile dashboard](docs/images/mobile-dashboard.png) ·
+[Verification scope](docs/BROWSER_VERIFICATION.md)
 
 ## Seven dashboard modules
 

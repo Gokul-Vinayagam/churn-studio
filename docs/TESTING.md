@@ -27,7 +27,8 @@ The final models were trained with the full documented grid before evaluation.
    setter; all subsequent application code is real.
 7. `scripts/browser_smoke.py` starts an isolated app server and checks health,
    browser rendering, real upload/download, history search and mobile overflow.
-   This layer was blocked by unavailable Chromium in the delivery environment.
+   This layer was blocked in the original delivery environment, then passed on
+   GitHub-hosted Chromium. See [browser verification](BROWSER_VERIFICATION.md).
    The HTTP health check passed. The script remains a manually selected CI job;
    it does not run on ordinary pushes/PRs and does not cover the full 14-item
    browser acceptance checklist.
@@ -59,8 +60,8 @@ The workflow uses read-only permissions, fixed action commits and no user-provid
 secrets. A manual `workflow_dispatch` input enables the separate Chromium smoke job.
 The [first hosted Actions run](https://github.com/Gokul-Vinayagam/churn-studio/actions/runs/49326468467)
 passed on commit `37c4b5b`: 56 tests, 90.93% core coverage, repository validation,
-offline artifact checks and HTTP startup. The optional browser job was skipped
-and remains unverified.
+offline artifact checks and HTTP startup. The optional browser job was skipped in that first run. It later passed in the
+manual run linked in [browser verification](BROWSER_VERIFICATION.md).
 
 Historical logs/XML mentioned in the original audit remain in the separately
 preserved final ZIP. They were omitted from the repository copy; current generated

@@ -92,6 +92,8 @@ def main():
                             page.get_by_test_id('stMain').evaluate('(el) => el.scrollTop = Math.max(0, el.scrollTop - 100)')
                             plot.screenshot(path=str(OUT / f'{index:02d}-shap.png'))
                         report['checks'].append({'page': name, 'viewport': '1440x1000', 'status': 'passed'})
+                    from browser_interactions import run_interactions
+                    run_interactions(page, ROOT, report, OUT)
                     for name in ('Executive Dashboard', 'Individual Prediction'):
                         page = browser.new_page(viewport={'width': 1440, 'height': 1000})
                         page.set_default_timeout(90000)

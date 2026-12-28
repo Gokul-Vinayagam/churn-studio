@@ -18,8 +18,15 @@ def run_interactions(page, root, report, out):
     def button(name):
         return page.get_by_role('button', name=name, exact=True)
 
+    def settle():
+        # Streamlit sends widget events asynchronously; wait through debounce and
+        # the completed script state before interacting with refreshed controls.
+        page.wait_for_timeout(500)
+        expect(page.get_by_test_id('stApp')).to_have_attribute(
+            'data-test-script-state', 'notRunning')
+
     def export(label):
-        expect(page.get_by_role('button', name='Stop', exact=True)).to_have_count(0)
+        settle()
         with page.expect_download() as download:
             button(label).click()
         return pd.read_csv(download.value.path(), dtype={'customerID': str})
@@ -113,20 +120,22 @@ def run_interactions(page, root, report, out):
     def select_risk(risk):
         page.get_by_role('combobox', name=re.compile('Filter risk')).click()
         page.get_by_role('option', name=risk, exact=True).click()
+        settle()
     for risk in ['High','Medium','Low']:
         select_risk(risk)
         expected = original[original.risk == risk]
         expect(page.get_by_text(f'Showing {len(expected)} most recent matching records', exact=False)).to_be_visible()
         if len(expected):
             actual = export('Export matching history')
-            assert set(actual.id) == set(expected.id)
+            assert set(actual.id) == set(expected.id), {
+                'risk': risk, 'expected': expected.id.tolist(), 'actual': actual.id.tolist()}
         else:
             expect(button('Export matching history')).to_have_count(0)
         passed('History risk filter and export: ' + risk)
     select_risk('All')
     customer = str(sample.customerID.iloc[0])
     search = page.get_by_role('textbox', name='Search customer ID', exact=True)
-    search.fill(customer); search.press('Enter')
+    search.fill(customer); search.press('Enter'); settle()
     expect(page.get_by_text('Showing 1 most recent matching records', exact=False)).to_be_visible()
     target = int(export('Export matching history').id.iloc[0])
     expect(button('Delete selected records')).to_be_disabled()
@@ -137,7 +146,7 @@ def run_interactions(page, root, report, out):
     expect(button('Delete selected records')).to_be_enabled()
     button('Delete selected records').focus(); page.keyboard.press('Enter')
     expect(page.get_by_text('Showing 0 most recent matching records', exact=False)).to_be_visible()
-    search.fill(''); search.press('Enter')
+    search.fill(''); search.press('Enter'); settle()
     expect(page.get_by_text('Showing 15 most recent matching records', exact=False)).to_be_visible()
     remaining = export('Export matching history')
     assert set(remaining.id) == set(original.id) - {target}

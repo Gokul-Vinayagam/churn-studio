@@ -49,6 +49,13 @@ with tempfile.TemporaryDirectory() as td:
                 page.goto(url)
                 for name in ['Executive Dashboard','Individual Prediction','Batch Prediction','Explainable AI','Model Performance','Prediction History','Model Monitoring']:
                     page.get_by_text(name,exact=True).click()
+                    page.wait_for_timeout(500)
+                    expect(page.get_by_test_id('stApp')).to_have_attribute('data-test-script-state', 'notRunning')
+                    headings = {'Executive Dashboard':'Customer retention, in focus.', 'Individual Prediction':'Make the next conversation count.', 'Explainable AI':'Understand the score.', 'Model Performance':'Measured on unseen customers.', 'Prediction History':'A record of every saved decision.', 'Model Monitoring':'Keep an eye on change.'}
+                    if name in headings:
+                        expect(page.get_by_role('heading',name=headings[name],exact=True)).to_be_visible()
+                    else:
+                        expect(page.locator('input[type=file]')).to_have_count(1)
                     expect(page.get_by_text('Powered by Gokul',exact=True)).to_have_count(1)
                     expect(page.get_by_test_id('stException')).to_have_count(0)
                 page.get_by_text('Individual Prediction',exact=True).click()
@@ -70,6 +77,31 @@ with tempfile.TemporaryDirectory() as td:
                 browser.close()
         finally:
             subprocess.run(['taskkill','/PID',str(proc.pid),'/T','/F'],capture_output=True)
+            diagnostic = Path(td)/'runtime.log'
+            if diagnostic.exists():
+                (out/'runtime.log').write_text(diagnostic.read_text())
+                print(diagnostic.read_text()[-5000:])
+    # Launch the actual no-argument desktop controller and close its native window.
+    gui = subprocess.Popen([str(exe)], env=env)
+    try:
+        deadline=time.monotonic()+120
+        while True:
+            try:
+                with urllib.request.urlopen(url+'/_stcore/health',timeout=1) as response:
+                    assert response.read()==b'ok'
+                break
+            except OSError:
+                assert gui.poll() is None and time.monotonic()<deadline
+                time.sleep(.5)
+        from churn.store import Store
+        assert len(Store(Path(env['CHURN_DB_PATH'])).history()) == 1
+        script = "$p=Get-Process ChurnStudio | Where-Object {$_.MainWindowTitle -eq 'Churn Studio'}; if (!$p) {exit 1}; $p | ForEach-Object {$_.CloseMainWindow()}"
+        subprocess.run(['powershell','-NoProfile','-Command',script],check=True,capture_output=True)
+        gui.wait(timeout=30)
+        assert gui.returncode == 0
+        frozen['native_launcher_and_persistence'] = True
+    finally:
+        subprocess.run(['taskkill','/PID',str(gui.pid),'/T','/F'],capture_output=True)
     frozen.update({'seven_pages':True,'prediction_shap':True,'csv_upload_export':True,'footer':True,'page_errors':errors})
     (out/'result.json').write_text(json.dumps(frozen,indent=2))
 print('Windows EXE acceptance passed')

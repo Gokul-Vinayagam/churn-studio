@@ -45,11 +45,13 @@ def self_test(destination):
 
 def serve():
     from streamlit.web import bootstrap
-    bootstrap.run(str(ROOT / 'app/main.py'), False, [], {
+    options = {
         'server.address': '127.0.0.1', 'server.port': int(os.environ['CHURN_DESKTOP_PORT']),
         'server.headless': True, 'server.fileWatcherType': 'none',
         'browser.gatherUsageStats': False, 'global.developmentMode': False,
-    })
+    }
+    bootstrap.load_config_options(flag_options=options)
+    bootstrap.run(str(ROOT / 'app/main.py'), False, [], options)
 
 
 def launch():
@@ -65,7 +67,7 @@ def launch():
     state = tk.StringVar(value='Starting your private dashboard…')
     tk.Label(window, textvariable=state, font=('Segoe UI', 10), bg='#11283e', fg='#e7eff7').pack(pady=8)
     with socket.socket() as sock:
-        sock.bind(('127.0.0.1', 0)); port = sock.getsockname()[1]
+        sock.bind(('127.0.0.1', 0)); port = int(os.environ.get('CHURN_DESKTOP_PORT', sock.getsockname()[1]))
     url = f'http://127.0.0.1:{port}'
     env = {**os.environ, 'CHURN_DESKTOP_PORT': str(port)}
     log = (DATA_HOME / 'launcher.log').open('a', encoding='utf-8')

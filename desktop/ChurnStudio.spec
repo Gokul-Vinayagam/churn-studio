@@ -12,9 +12,9 @@ for package in packages:
 datas += copy_metadata('streamlit', recursive=True)
 for filename in ['LICENSE', 'README.md']:
     datas.append((str(root / filename), '.'))
-hidden = ['churn.predict', 'churn.explain', 'churn.store', 'churn.monitor', 'plotly.express', 'plotly.graph_objects', 'dotenv', 'tkinter']
+hidden = ['churn.features', 'churn.predict', 'churn.explain', 'churn.store', 'churn.monitor', 'plotly.express', 'plotly.graph_objects', 'dotenv', 'tkinter']
 for package in ['streamlit', 'sklearn', 'shap']:
     hidden += collect_submodules(package, filter=lambda name: '.tests' not in name)
-a = Analysis([str(root / 'desktop/launcher.py')], pathex=[str(root / 'src')], binaries=[], datas=datas, hiddenimports=hidden, excludes=['pytest', 'IPython', 'notebook', 'torch', 'tensorflow'])
+a = Analysis([str(root / 'desktop/launcher.py')], pathex=[str(root / 'src')], binaries=[], datas=datas, hiddenimports=hidden, module_collection_mode={'shap':'py', 'numba':'py'}, excludes=['pytest', 'IPython', 'notebook', 'torch', 'tensorflow'])
 pyz = PYZ(a.pure)
 exe = EXE(pyz, a.scripts, a.binaries, a.datas, [], name='ChurnStudio', debug=False, strip=False, upx=False, console=False, icon=str(root / 'desktop/logo.ico'))

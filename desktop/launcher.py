@@ -17,6 +17,11 @@ os.environ.setdefault('CHURN_DB_PATH', str(DATA_HOME / 'churn.sqlite3'))
 os.environ.setdefault('OMP_NUM_THREADS', '2')
 os.environ.setdefault('OPENBLAS_NUM_THREADS', '2')
 os.chdir(ROOT)
+# Windowed executables have no console streams; retain diagnostic output locally.
+if sys.stdout is None:
+    sys.stdout = (DATA_HOME / 'runtime.log').open('a', encoding='utf-8', buffering=1)
+if sys.stderr is None:
+    sys.stderr = sys.stdout
 
 
 def self_test(destination):
@@ -98,6 +103,11 @@ def launch():
 if __name__ == '__main__':
     import multiprocessing
     multiprocessing.freeze_support()
-    if '--serve' in sys.argv: serve()
-    elif '--self-test' in sys.argv: self_test(sys.argv[sys.argv.index('--self-test') + 1])
-    else: launch()
+    try:
+        if '--serve' in sys.argv: serve()
+        elif '--self-test' in sys.argv: self_test(sys.argv[sys.argv.index('--self-test') + 1])
+        else: launch()
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        sys.exit(1)

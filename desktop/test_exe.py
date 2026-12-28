@@ -13,7 +13,14 @@ out.mkdir(parents=True, exist_ok=True)
 with tempfile.TemporaryDirectory() as td:
     env = {**os.environ, 'CHURN_DESKTOP_HOME': td, 'CHURN_DB_PATH': str(Path(td)/'history.sqlite3')}
     result = Path(td)/'self-test.json'
-    subprocess.run([str(exe), '--self-test', str(result)], env=env, check=True, timeout=240)
+    try:
+        subprocess.run([str(exe), '--self-test', str(result)], env=env, check=True, timeout=240)
+    except Exception:
+        diagnostic = Path(td) / 'runtime.log'
+        if diagnostic.exists():
+            (out/'runtime.log').write_text(diagnostic.read_text())
+            print(diagnostic.read_text())
+        raise
     frozen = json.loads(result.read_text())
     expected, _ = Predictor().predict(pd.read_csv(root/'data/samples/batch_template.csv'))
     assert frozen['rows'] == 15 and np.allclose(frozen['probabilities'], expected.churn_probability, atol=1e-12)

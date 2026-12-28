@@ -16,6 +16,28 @@ on source `2714e5b` passed all nine page/viewport checks and the original smoke
 suite. Both mobile screenshots were inspected with the sidebar closed; headings
 and controls were unobscured. Console and uncaught page-error lists were empty.
 
+## Final interaction verification — 28 December 2026
+
+[Final browser run](https://github.com/Gokul-Vinayagam/churn-studio/actions/runs/52352243399),
+source `cd02f597`, passed **36 expanded browser checks** plus **7 smoke checks**
+(one smoke check is HTTP health). Chromium version: **151.0.7922.34**.
+Captured console errors: **0**. Uncaught page errors: **0**.
+
+[Python CI on the same source](https://github.com/Gokul-Vinayagam/churn-studio/actions/runs/52352243406)
+passed **56 tests**, with **90.93% core coverage**, repository validation,
+offline artifact verification and application startup. Repository checks verified the preserved release files, documentation links,
+ignore rules and structured configuration; no secret-pattern findings were reported.
+
+Intermediate interaction runs failed on hidden radio inputs, asynchronous upload
+and export refresh, and an open multiselect menu. The harness now uses visible
+controls, waits for Streamlit script completion and closes the menu with Escape.
+Assertions were retained and the complete suite rerun successfully. No application
+bug was established; no application or model changes were needed.
+
+The original `Churn-Studio-Final.zip` is untouched; its recorded audited SHA-256
+remains `31a6e66ffb1f51b4c88806185559602206bb788c9c30d7001346a89cbebbe980`.
+This pass did not rebuild or replace that release archive.
+
 ## Acceptance matrix
 
 | Requested check | Evidence and current scope |
@@ -28,12 +50,12 @@ and controls were unobscured. Console and uncaught page-error lists were empty.
 | CSV download | Passed; downloaded CSV parsed and all probabilities validated |
 | SHAP | Individual and sample explanations completed and plots rendered; additivity remains covered by Python tests |
 | Model performance | Charts rendered; screenshot inspected; all model selectors not exhaustively clicked |
-| History search/filter/delete | Persistence and literal customer search passed in browser; risk filtering/deletion still need browser acceptance |
+| History search/filter/delete | Passed literal search, all three risk filters and exact exported IDs, confirmation-gated deletion, unaffected records and persistence after reload |
 | Monitoring | Page rendered with saved sample data and low-sample warning |
-| Empty/invalid/boundary inputs | Invalid CSV and stale-output removal passed; exhaustive browser input matrix remains open |
+| Empty/invalid/boundary inputs | Passed empty input, 18 invalid CSV cases, inclusive numeric and ID boundaries, unknown total charges, 10,000-row acceptance and 10,001-row rejection |
 | Console | No console errors or uncaught page errors captured during expanded run |
 | Desktop/mobile | 1440×1000 desktop and 390×844 dashboard/individual checks passed; both mobile screenshots inspected, not all mobile pages |
-| Scrolling/layout/buttons | Screenshots and exercised controls provide partial coverage; full keyboard, scrolling and layout review remains open |
+| Scrolling/layout/buttons | Passed Tab/Shift+Tab, Enter submission, arrow-key sidebar navigation, confirmation-gated deletion and keyboard-focused scrolling; formal accessibility audit remains open |
 
 ## Reproduce
 

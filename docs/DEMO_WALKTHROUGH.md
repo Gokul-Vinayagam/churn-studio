@@ -30,7 +30,10 @@ views, SHAP rendering, visible application exceptions and browser console messag
 Its JSON report and PNGs are workflow artifacts. Only use images from a successful
 run after inspecting them; a screenshot alone is not proof that a feature works.
 
-Remaining manual checks include keyboard accessibility, detailed chart readability,
-all empty/boundary input combinations and the complete history-deletion interaction.
+The final expanded run passed 36 browser checks, including keyboard navigation,
+empty/invalid/boundary inputs, risk-filter exports and confirmed history deletion
+with persistence after reload. See [verification](BROWSER_VERIFICATION.md).
+Remaining manual checks include formal accessibility, detailed chart readability,
+all mobile pages and device/browser combinations.
 Docker, Windows and hosted application deployment remain unverified. No public
 application demo is currently deployed.

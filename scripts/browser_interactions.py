@@ -141,6 +141,8 @@ def run_interactions(page, root, report, out):
     expect(button('Delete selected records')).to_be_disabled()
     page.get_by_role('combobox', name=re.compile('Select record IDs to delete')).click()
     page.get_by_role('option', name=str(target), exact=True).click()
+    page.keyboard.press('Escape')
+    settle()
     expect(button('Delete selected records')).to_be_disabled()
     page.get_by_text('I confirm permanent deletion of the selected records', exact=True).click()
     expect(button('Delete selected records')).to_be_enabled()

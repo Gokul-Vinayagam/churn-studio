@@ -18,7 +18,7 @@ from churn.predict import Predictor, retention_actions
 from churn.store import Store
 from churn.monitor import drift_report, history_features
 
-st.set_page_config(page_title='Churn Studio · Customer intelligence', page_icon='◈', layout='wide')
+st.set_page_config(page_title='Churn Studio · Customer intelligence', page_icon=str(ROOT / 'desktop/logo.png'), layout='wide')
 logging.basicConfig(level=logging.INFO)
 log = logging.getLogger(__name__)
 COLORS = ['#087f8c', '#e89558', '#6a74b9', '#d3596b']
@@ -352,6 +352,7 @@ def main():
         'Model Performance':lambda:performance(predictor), 'Prediction History':lambda:history(store),
         'Model Monitoring':lambda:monitoring(predictor,store)}
     pages[page]()
+    st.markdown('<div style="text-align:center;font-size:0.75rem;color:#748291;margin-top:2rem;pointer-events:none">Powered by Gokul</div>', unsafe_allow_html=True)
 
 try:
     main()

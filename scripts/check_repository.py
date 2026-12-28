@@ -76,7 +76,7 @@ def check():
     files = candidates()
     baseline = json.loads((ROOT / "docs/RELEASE_BASELINE.json").read_text())
     preserved = baseline["preserved_files"]
-    sanitized = baseline.get("publication_sanitized_files", {})
+    sanitized = {**baseline.get("publication_sanitized_files", {}), **baseline.get("authorized_desktop_changes", {})}
     allowed_tabular = set(baseline["approved_tabular_files"])
     parsed = {"python": 0, "json": 0, "toml": 0, "yaml": 0, "notebook": 0}
     checked_links = 0

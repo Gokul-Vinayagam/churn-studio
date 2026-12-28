@@ -19,6 +19,7 @@ def run_interactions(page, root, report, out):
         return page.get_by_role('button', name=name, exact=True)
 
     def export(label):
+        expect(page.get_by_role('button', name='Stop', exact=True)).to_have_count(0)
         with page.expect_download() as download:
             button(label).click()
         return pd.read_csv(download.value.path(), dtype={'customerID': str})

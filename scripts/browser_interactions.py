@@ -24,7 +24,9 @@ def run_interactions(page, root, report, out):
         return pd.read_csv(download.value.path(), dtype={'customerID': str})
 
     def upload(data):
-        page.locator('input[type=file]').set_input_files([])
+        remove = button('Remove acceptance.csv')
+        if remove.count():
+            remove.click()
         expect(button('Run batch prediction')).to_have_count(0)
         page.locator('input[type=file]').set_input_files(
             {'name': 'acceptance.csv', 'mimeType': 'text/csv', 'buffer': data})

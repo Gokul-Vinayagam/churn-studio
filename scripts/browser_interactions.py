@@ -10,6 +10,7 @@ def run_interactions(page, root, report, out):
     expect.set_options(timeout=15000)
     def passed(name):
         report['checks'].append({'check': name, 'status': 'passed'})
+        print('BROWSER PASS: ' + name, flush=True)
 
     def nav(name):
         page.get_by_text(name, exact=True).click()
@@ -23,6 +24,8 @@ def run_interactions(page, root, report, out):
         return pd.read_csv(download.value.path(), dtype={'customerID': str})
 
     def upload(data):
+        page.locator('input[type=file]').set_input_files([])
+        expect(button('Run batch prediction')).to_have_count(0)
         page.locator('input[type=file]').set_input_files(
             {'name': 'acceptance.csv', 'mimeType': 'text/csv', 'buffer': data})
         button('Run batch prediction').click()

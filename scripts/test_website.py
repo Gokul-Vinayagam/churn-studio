@@ -76,7 +76,10 @@ try:
             page.set_viewport_size({'width':width,'height':844})
             page.evaluate("scrollTo({top:0,behavior:'instant'})")
             page.wait_for_timeout(300)
-            assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), f'Overflow at {width}'
+            if not page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'):
+                page.screenshot(path=str(OUT/f'overflow-{width}.png'),full_page=True)
+                print(page.evaluate("[...document.querySelectorAll('body *')].map(e=>({tag:e.tagName,cls:e.className,left:e.getBoundingClientRect().left,right:e.getBoundingClientRect().right,width:e.getBoundingClientRect().width})).filter(e=>e.right>innerWidth+1||e.left< -1)"),flush=True)
+                raise AssertionError(f'Overflow at {width}')
             if width==390:
                 page.screenshot(path=str(OUT/'mobile.png'))
                 page.get_by_role('button',name='Open navigation',exact=True).click()

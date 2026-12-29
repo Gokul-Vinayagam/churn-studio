@@ -10,8 +10,25 @@ from playwright.sync_api import sync_playwright, expect
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT/'reports/ci/website'
 OUT.mkdir(parents=True, exist_ok=True)
+FIXTURE = b'CHURN WEBSITE DOWNLOAD ROUTING TEST ONLY'
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    exe_available = True
     def log_message(self, *args): pass
+    def executable(self, head=False):
+        if not self.exe_available:
+            self.send_error(404); return
+        self.send_response(200)
+        self.send_header('Content-Type','application/octet-stream')
+        self.send_header('Content-Disposition','attachment; filename="ChurnStudio.exe"')
+        self.send_header('Content-Length',str(len(FIXTURE)))
+        self.end_headers()
+        if not head: self.wfile.write(FIXTURE)
+    def do_GET(self):
+        if self.path=='/ChurnStudio.exe': self.executable()
+        else: super().do_GET()
+    def do_HEAD(self):
+        if self.path=='/ChurnStudio.exe': self.executable(head=True)
+        else: super().do_HEAD()
 server = http.server.ThreadingHTTPServer(('127.0.0.1',0), functools.partial(QuietHandler,directory=str(ROOT/'website')))
 threading.Thread(target=server.serve_forever,daemon=True).start()
 url=f'http://127.0.0.1:{server.server_port}/'
@@ -24,8 +41,7 @@ try:
         errors=[]
         page.on('pageerror',lambda e: errors.append(str(e)))
         # A clearly marked fixture tests download wiring, not the Windows binary.
-        fixture=b'CHURN WEBSITE DOWNLOAD ROUTING TEST ONLY'
-        context.route('**/ChurnStudio.exe',lambda route: route.fulfill(status=200,content_type='application/octet-stream',headers={'Content-Disposition':'attachment; filename="ChurnStudio.exe"'},body=b'' if route.request.method=='HEAD' else fixture))
+        fixture=FIXTURE
         page.goto(url)
         expect(page.get_by_role('heading',level=1)).to_contain_text('See the signal.')
         expect(page.locator('.hero-art')).to_be_visible()
@@ -58,7 +74,7 @@ try:
         checks.append('All FAQ disclosures')
         for width in [1440,768,390,320]:
             page.set_viewport_size({'width':width,'height':844})
-            page.evaluate('scrollTo(0,0)')
+            page.evaluate("scrollTo({top:0,behavior:'instant'})")
             page.wait_for_timeout(300)
             assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1'), f'Overflow at {width}'
             if width==390:
@@ -85,6 +101,7 @@ try:
         assert page.locator('img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)')
         checks.append('Internal anchors and image assets')
         assert not errors, errors
+        QuietHandler.exe_available = False
         missing=browser.new_page()
         missing.goto(url)
         expect(missing.locator('[data-availability]').first).to_be_visible()

@@ -48,6 +48,31 @@ try:
         assert page.locator('#signal-canvas').evaluate('(c)=>c.width>0&&c.height>0')
         page.screenshot(path=str(OUT/'desktop.png'))
         checks.append('Desktop hero, 3D canvas and genuine assets render')
+        hero = page.locator('.hero').bounding_box()
+        page.mouse.move(hero['x'] + 100, hero['y'] + 180)
+        page.wait_for_timeout(400)
+        left_transform = page.locator('.scene').evaluate('(e)=>getComputedStyle(e).transform')
+        page.mouse.move(hero['x'] + hero['width'] - 100, hero['y'] + 400)
+        page.wait_for_timeout(400)
+        assert left_transform != page.locator('.scene').evaluate('(e)=>getComputedStyle(e).transform')
+        assert page.locator('.hero').evaluate('(e)=>e.classList.contains("has-pointer")')
+        assert page.locator('.pointer-orb').evaluate('(e)=>getComputedStyle(e).opacity') == '1'
+        assert page.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        checks.append('Real mouse movement changes 3D hero orientation and cursor glow')
+        for card in page.locator('[data-tilt]').all():
+            card.scroll_into_view_if_needed()
+            box = card.bounding_box()
+            page.mouse.move(box['x'] + box['width'] * .75, box['y'] + box['height'] * .4)
+            page.wait_for_timeout(350)
+            assert card.evaluate('(e)=>parseFloat(e.style.getPropertyValue("--tilt-y"))') > 0
+            page.mouse.move(5, 5)
+            assert card.evaluate('(e)=>e.style.getPropertyValue("--tilt-y")') == ''
+        expect(page.locator('.profile-name')).to_have_text('Gokul Vinayagam')
+        assert page.locator('.creator-source').get_attribute('href') == 'https://github.com/Gokul-Vinayagam/churn-studio'
+        page.locator('#creator').scroll_into_view_if_needed()
+        page.wait_for_timeout(700)
+        page.screenshot(path=str(OUT/'creator.png'))
+        checks.append('All three 3D cards respond and reset; creator identity and source link')
         for i in range(7):
             button=page.locator(f'[data-module="{i}"]')
             button.click()
@@ -96,11 +121,25 @@ try:
         checks.append('1440/768/390/320px overflow checks and mobile navigation/keyboard escape')
         page.emulate_media(reduced_motion='reduce')
         expect(page.locator('html')).to_have_class('js motion-paused')
+        page.set_viewport_size({'width':1440,'height':1000})
+        page.evaluate("scrollTo({top:0,behavior:'instant'})")
+        page.mouse.move(200, 300)
+        assert not page.locator('.hero').evaluate('(e)=>e.classList.contains("has-pointer")')
+        assert page.locator('.pointer-orb').evaluate('(e)=>getComputedStyle(e).display') == 'none'
+        assert all(card.evaluate('(e)=>getComputedStyle(e).transform') == 'none' for card in page.locator('[data-tilt]').all())
         expect(page.locator('#motion-toggle')).to_have_attribute('aria-pressed','true')
         page.locator('#motion-toggle').click()
         expect(page.locator('#motion-toggle')).to_have_attribute('aria-pressed','false')
         page.locator('#motion-toggle').click()
         checks.append('Reduced motion and explicit animation pause/resume')
+        touch=browser.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True)
+        touchpage=touch.new_page(); touchpage.goto(url)
+        touchpage.locator('.hero-copy h1').tap()
+        assert touchpage.locator('.pointer-orb').evaluate('(e)=>getComputedStyle(e).display') == 'none'
+        assert not touchpage.locator('.hero').evaluate('(e)=>e.classList.contains("has-pointer")')
+        assert touchpage.evaluate('document.documentElement.scrollWidth<=innerWidth+1')
+        touch.close()
+        checks.append('Touch viewport excludes hover effects and retains natural layout')
         for link in page.locator('a[href^="#"]').all():
             target=link.get_attribute('href')
             if target!='#': assert page.locator(target).count()==1, target

@@ -103,6 +103,12 @@ try:
             if target!='#': assert page.locator(target).count()==1, target
         assert page.locator('img').evaluate_all('(imgs)=>imgs.every(i=>i.complete&&i.naturalWidth>0)')
         checks.append('Internal anchors and image assets')
+        page.set_viewport_size({'width':1440,'height':1000})
+        for reveal in page.locator('.reveal').all():
+            reveal.scroll_into_view_if_needed()
+        page.evaluate("scrollTo({top:0,behavior:'instant'})")
+        page.wait_for_timeout(700)
+        page.screenshot(path=str(OUT/'full-site.png'),full_page=True)
         assert not errors, errors
         QuietHandler.exe_available = False
         missing=browser.new_page()

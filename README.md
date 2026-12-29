@@ -254,3 +254,12 @@ See [SECURITY.md](SECURITY.md).
 | `docs/`, `deployment/`, `.github/workflows/` | Technical documentation, Compose and CI |
 
 See [contributing](CONTRIBUTING.md) and [proposed portfolio metadata](docs/PORTFOLIO.md).
+
+## Download website
+
+The standalone [download website](website/README.md) lives in `website/`. It includes
+an animated 3D hero, genuine dashboard screenshots, all seven module descriptions,
+model evidence, a creator section and relative Windows download links. Place the
+verified `ChurnStudio.exe` beside `website/index.html` before hosting. The executable
+is distributed separately and is ignored by Git. No website deployment is performed
+by CI; CI only tests the page on localhost in Chromium.

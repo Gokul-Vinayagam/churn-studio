@@ -85,3 +85,26 @@ load models and explain predictions while network connections are blocked.
 reports, artifact checksums, offline inference, SHAP, restore and HTTP startup.
 Use `--launcher` to exercise `bash run.sh`, including first-time setup.
 See `FINAL_RELEASE_AUDIT.md` for evidence and remaining limitations.
+
+## Current desktop and website checks
+
+The [current release guide](CURRENT_RELEASE.md) consolidates later verification.
+The expanded application browser suite is `python scripts/browser_interactions.py`;
+its passed scope is recorded in [browser verification](BROWSER_VERIFICATION.md).
+
+For the static download website, after installing Playwright and Chromium:
+
+```sh
+node --check website/app.js
+python scripts/test_website.py
+```
+
+The script starts its own localhost server and writes evidence to
+`reports/ci/website/`. The [website workflow](../.github/workflows/website.yml)
+runs on changes to its site, test script or workflow. It passed 13 browser check
+groups; its EXE download fixture verifies routing, not binary execution.
+
+The [Windows workflow](../.github/workflows/windows-exe.yml) builds and runs the
+actual one-file application on Windows; acceptance passed on the source version
+listed in [Windows instructions](WINDOWS_DESKTOP.md). It is separately invoked and
+does not rebuild the EXE for documentation or website-only changes.

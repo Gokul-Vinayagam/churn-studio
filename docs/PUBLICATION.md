@@ -1,5 +1,9 @@
 # Publication preparation
 
+> Historical initial-publication record. Later Windows, browser and website
+> verification supersedes the earlier limitations below; see the
+> [current release guide](CURRENT_RELEASE.md). The repository remains private.
+
 The owner approved creating the private `Gokul-Vinayagam/churn-studio` repository
 and pushing the prepared project. No release publication or deployment is authorized.
 
@@ -41,3 +45,13 @@ job was skipped. All 169 repository files were verified against the local Git tr
 The repository is private; no release or deployment was published. A subsequent
 documentation-only correction fixes the README model-table separator and records
 this hosted evidence without changing application code or trained artifacts.
+
+## Current repository handoff
+
+The approved application/browser improvements, Windows launcher/build workflow,
+logo and footer, and interactive 3D download website are merged into `main`.
+The creator section identifies Gokul Vinayagam and links to the verified profile.
+The original release archive and separately delivered EXE/site archives remain
+preserved. This finalization updates documentation without changing application
+behavior or trained artifacts. The repository stays private; no public release,
+site deployment or hosting is created by this handoff.

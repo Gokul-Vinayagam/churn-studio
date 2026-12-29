@@ -1,12 +1,12 @@
-# Churn Studio download website
+# Churn Studio · Sky download website
 
-A standalone, responsive download page. No framework build, package installation,
+A standalone white-and-sky-blue responsive download page. No framework build, package installation,
 external fonts, CDN, analytics or API keys. Uses CSS 3D transforms and a projected
 3D canvas particle sphere, with a pause button and reduced-motion support.
 
 ## Publish your folder
 
-1. Extract the supplied website ZIP.
+1. Extract `Churn-Studio-Sky-Website.zip`.
 2. Put the verified `ChurnStudio.exe` beside `index.html`, keeping the exact name
    and capitalization. The EXE is deliberately NOT inside the website-only ZIP.
 3. Upload the contents of this folder to your static host, including `assets/`,

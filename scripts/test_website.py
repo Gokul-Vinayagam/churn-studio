@@ -66,9 +66,12 @@ try:
         context.grant_permissions(['clipboard-read','clipboard-write'])
         page.locator('#copy-checksum').click()
         expect(page.locator('#copy-status')).to_have_text('Checksum copied.')
-        with page.expect_download() as dl: page.get_by_role('link',name='Download checksum').click()
-        assert '156540b1b237227703e2a795e4e44c00bc327ff24d9de3b49d0cbd20cf2527ce' in Path(dl.value.path()).read_text()
-        checks.append('Checksum copy and actual checksum file download')
+        checksum_links = page.locator('a[href="ChurnStudio.exe.sha256"]')
+        assert checksum_links.count() == 2
+        for link in checksum_links.all():
+            with page.expect_download() as dl: link.click()
+            assert '156540b1b237227703e2a795e4e44c00bc327ff24d9de3b49d0cbd20cf2527ce' in Path(dl.value.path()).read_text()
+        checks.append('Checksum copy and both optional checksum downloads')
         for item in page.locator('.faq-list details').all():
             item.locator('summary').click(); expect(item.locator('p')).to_be_visible()
         checks.append('All FAQ disclosures')

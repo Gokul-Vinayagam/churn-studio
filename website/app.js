@@ -86,11 +86,11 @@
       for (let j = i + 1; j < points.length; j++) {
         const b = points[j], d = Math.hypot(a.x - b.x, a.y - b.y);
         if (d < radius * .26 && Math.abs(a.z - b.z) < .4) {
-          ctx.strokeStyle = `rgba(122,212,161,${(1 - d / (radius * .26)) * .13})`;
+          ctx.strokeStyle = `rgba(56,137,218,${(1 - d / (radius * .26)) * .13})`;
           ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y); ctx.stroke();
         }
       }
-      ctx.fillStyle = `rgba(165,237,189,${a.alpha})`; ctx.beginPath(); ctx.arc(a.x,a.y,a.z < 0 ? 1.5 : .9,0,Math.PI * 2); ctx.fill();
+      ctx.fillStyle = `rgba(42,134,221,${a.alpha})`; ctx.beginPath(); ctx.arc(a.x,a.y,a.z < 0 ? 1.5 : .9,0,Math.PI * 2); ctx.fill();
     }
   }
   function resize() {

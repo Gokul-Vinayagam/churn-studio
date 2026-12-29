@@ -63,3 +63,6 @@ mlruns/584337462925270648/*
 !mlruns/584337462925270648/ef60d1bc89e648ada7903bd3f2bfe8db/
 # Release archives live separately
 *.zip
+
+# Desktop binaries are distributed separately
+*.exe

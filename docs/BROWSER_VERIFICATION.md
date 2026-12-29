@@ -81,6 +81,24 @@ The preserved screenshots come from run `52142785239`, source `2714e5b`, with pu
 fictional data. Screenshots are not fabricated, and are not a substitute for tests.
 
 No model, preprocessing, dataset, application source or original release ZIP was
-changed. Docker, Windows, hosted deployment and exhaustive manual Chrome/Edge
-acceptance remain unverified. These results are Chromium automation, not a claim
-that every requested manual Chrome acceptance case has passed.
+changed during that browser acceptance pass. Subsequent Windows EXE acceptance is
+recorded in [Windows instructions](WINDOWS_DESKTOP.md). Docker, hosted deployment
+and exhaustive manual Chrome/Edge acceptance remain unverified. These results are
+Chromium automation, not a claim that every manual acceptance case has passed.
+
+## Download website — separate acceptance
+
+The [interactive website run](https://github.com/Gokul-Vinayagam/churn-studio/actions/runs/52576560003),
+source `8e4a0e7284f5b6337f0ada3eb97a79e7ffa5ae8d`, passed **13 check groups**
+with **zero JavaScript page errors**. Real Chromium checked mouse-responsive hero
+orientation, all three tilt cards and reset behavior, creator identity/source link,
+seven feature explorer states, both EXE links, optional checksum copy/downloads,
+FAQ disclosures, navigation and overflow at 1440/768/390/320px, reduced motion,
+touch emulation, anchors/images, missing-EXE guidance and no-JavaScript fallback.
+Desktop, mobile and creator screenshots were visually inspected.
+
+Download routing uses a harmless fixture, not the real EXE. Actual packaged EXE
+acceptance is the separate Windows workflow. Touch emulation does not establish
+physical-device acceptance. The website script captures uncaught page errors;
+this is not a claim of a separate complete console audit for the website.
+No site was deployed. See [website setup](../website/README.md).

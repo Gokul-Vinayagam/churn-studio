@@ -5,14 +5,15 @@ trained ML pipelines, SHAP explanations, SQLite history and local MLflow trackin
 Explore a public telecom benchmark, score individual customers or CSV batches, and
 explain predictions in one Python application.
 
-**READY WITH DOCUMENTED LIMITATIONS.** The audited release passed 56 automated tests
-with 91% core coverage. Real Chromium smoke tests now pass on GitHub-hosted
-runners. Full manual browser acceptance remains incomplete; see
-[browser verification](docs/BROWSER_VERIFICATION.md) for the exact scope. Docker execution and Streamlit Community Cloud deployment
-have **not** been verified. The first hosted GitHub Actions run passed; see
-[Tests and CI](#tests-and-ci) for evidence. See the
-[release audit](docs/FINAL_RELEASE_AUDIT.md) and
-[repository preparation report](docs/REPOSITORY_PREPARATION.md).
+**READY WITH DOCUMENTED LIMITATIONS.** The project includes the local dashboard,
+a packaged Windows application, and a standalone interactive 3D download website.
+Verification includes **56 Python tests**, **91% core coverage**, real Chromium
+application checks, actual Windows EXE acceptance, and **13 website browser check
+groups**. See the [current release guide](docs/CURRENT_RELEASE.md) for exact source
+versions, evidence, downloads and remaining limitations. Docker execution, hosted
+deployment and exhaustive manual cross-browser acceptance remain unverified.
+The [original release audit](docs/FINAL_RELEASE_AUDIT.md) and
+[repository preparation report](docs/REPOSITORY_PREPARATION.md) are historical records.
 
 The public dataset, three trained pipelines and explanation artifacts are bundled.
 No retraining, API keys, paid services, external AI inference or cloud database is
@@ -64,9 +65,10 @@ See [architecture and trust boundaries](docs/ARCHITECTURE.md).
 
 ## Installation and local execution
 
-Use **Python 3.12 on Linux x86_64**, the verified platform. A Windows launcher is
-supplied but was not executed during acceptance. Other platforms require their own
-wheel-availability and runtime verification. Run from the repository root:
+For source installation, use **Python 3.12**. Linux x86_64 source execution and the
+packaged Windows x64 EXE have passed their respective CI checks. The `run.bat`
+source setup helper has not been separately accepted. Other platforms require their
+own wheel-availability and runtime verification. Run from the repository root:
 
 ```sh
 python -m venv .venv
@@ -199,8 +201,11 @@ runs tests and startup checks, and retains coverage/JUnit results. It requires n
 user-provided secrets or paid service. The [first hosted run](https://github.com/Gokul-Vinayagam/churn-studio/actions/runs/49326468467)
 passed on commit `37c4b5b`: 56 tests, 90.93% core coverage, repository validation,
 offline artifact checks and HTTP startup. The optional browser job was skipped.
-The existing real Chromium smoke script remains a separate manual CI option; it covers
-only part of the complete browser acceptance plan. See [testing](docs/TESTING.md).
+Later expanded application runs passed 36 interaction checks plus 7 smoke checks
+(one smoke check is HTTP health), and the Windows workflow tested the actual EXE.
+The download website passed 13 real Chromium check groups, including cursor-driven
+3D, touch behavior and downloads. These are distinct layers, not replacements for
+one another. See [testing](docs/TESTING.md) and [browser verification](docs/BROWSER_VERIFICATION.md).
 
 ## Persistence, Docker and deployment
 
@@ -225,8 +230,11 @@ deployment**. Publication requires explicit owner approval. See
 
 ## Limitations and responsible use
 
-- Browser visuals, genuine upload/download and mobile acceptance remain unverified;
-  Docker, Windows and hosted deployment also need acceptance.
+- Automated Chromium application, Windows EXE and website checks passed within
+  their documented scope. Exhaustive manual Chrome/Edge, all mobile dashboard pages,
+  physical-device coverage and a formal accessibility audit remain open.
+- Docker build/runtime and hosted deployment remain unverified. The Windows EXE
+  is unsigned, and first launch extracts a bundled runtime before opening the UI.
 - This is a single-user portfolio app without authentication or tenant isolation.
   SQLite and backups are not encrypted by the app.
 - The fictional cross-sectional benchmark does not validate real-world accuracy,
@@ -252,14 +260,30 @@ See [SECURITY.md](SECURITY.md).
 | `mlruns/`, `reports/`, `notebooks/` | Original experiments, measured results and executed analysis |
 | `tests/`, `scripts/` | Automated tests, integrity checks and maintenance utilities |
 | `docs/`, `deployment/`, `.github/workflows/` | Technical documentation, Compose and CI |
+| `desktop/` | Windows launcher, one-file PyInstaller specification, logo and EXE acceptance tests |
+| `website/` | Standalone white/sky-blue 3D download site, screenshots and optional EXE checksum |
 
 See [contributing](CONTRIBUTING.md) and [proposed portfolio metadata](docs/PORTFOLIO.md).
 
 ## Download website
 
 The standalone [download website](website/README.md) lives in `website/`. It includes
-an animated 3D hero, genuine dashboard screenshots, all seven module descriptions,
-model evidence, a creator section and relative Windows download links. Place the
+a cursor-responsive 3D hero, tilt/glare cards, genuine dashboard screenshots, all
+seven module descriptions, model evidence, an About Gokul section and relative
+Windows download links. Touch layouts and reduced-motion controls are included. Place the
 verified `ChurnStudio.exe` beside `website/index.html` before hosting. The executable
 is distributed separately and is ignored by Git. No website deployment is performed
 by CI; CI only tests the page on localhost in Chromium.
+
+## Windows application download
+
+**`ChurnStudio.exe` is the application** (209,014,742 bytes, approximately 209 MB).
+`ChurnStudio.exe.sha256` is only an optional text checksum (83 bytes); it cannot
+run or be converted into the application. Do not rename the checksum to `.exe`.
+
+The verified binary is retained in the `ChurnStudio-Windows` artifact of the
+[successful Windows workflow](https://github.com/Gokul-Vinayagam/churn-studio/actions/runs/52359558671).
+Sign in with repository access, download that artifact and extract the EXE.
+Artifacts expire after 14 days; this is not a permanent public download or a
+published GitHub Release. The owner also retains the original delivered EXE.
+See [Windows instructions](docs/WINDOWS_DESKTOP.md) for launch, storage and build details.

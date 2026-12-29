@@ -6,8 +6,10 @@
   let paused = reduced.matches;
   try { paused = paused || localStorage.getItem('churn-motion') === 'paused'; } catch (_) {}
   const motion = document.querySelector('#motion-toggle');
+  let resetInteractions = () => {}; 
   const updateMotion = () => {
     root.classList.toggle('motion-paused', paused);
+    if (paused) resetInteractions();
     motion.setAttribute('aria-pressed', String(paused));
     motion.innerHTML = paused ? '<span aria-hidden="true">▷</span> Resume motion' : '<span aria-hidden="true">Ⅱ</span> Pause motion';
     document.querySelectorAll('.reveal').forEach(el => { if (paused) el.classList.add('visible'); });
@@ -66,6 +68,7 @@
   const ctx = canvas.getContext('2d');
   const art = document.querySelector('.hero-art'), scene = document.querySelector('#scene');
   let width = 1, height = 1, time = 0, last = 0, frame = 0, onScreen = true;
+  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
   const particles = Array.from({length: 96}, (_, i) => {
     const y = 1 - 2 * (i + .5) / 96, theta = i * Math.PI * (3 - Math.sqrt(5));
     const radius = Math.sqrt(1 - y * y);
@@ -74,10 +77,10 @@
   function draw() {
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
-    const radius = Math.min(width, height) * .43, angle = time * .12;
+    const radius = Math.min(width, height) * .43, angle = time * .12 + pointer.x * .45, pitch = .32 + pointer.y * .22;
     const points = particles.map(p => {
       const x = p.x * Math.cos(angle) - p.z * Math.sin(angle), z = p.x * Math.sin(angle) + p.z * Math.cos(angle);
-      const y = p.y * Math.cos(.32) - z * Math.sin(.32), depth = p.y * Math.sin(.32) + z * Math.cos(.32);
+      const y = p.y * Math.cos(pitch) - z * Math.sin(pitch), depth = p.y * Math.sin(pitch) + z * Math.cos(pitch);
       const scale = 3.4 / (3.4 + depth);
       return { x: width / 2 + x * radius * scale, y: height / 2 + y * radius * scale, z: depth, alpha: .18 + (1 - depth) * .22 };
     });
@@ -102,7 +105,14 @@
   function animate(stamp) {
     frame = 0;
     if (paused || !onScreen || document.hidden || !ctx) return;
-    if (stamp - last >= 33) { time += Math.min((stamp - last) / 1000, .05); last = stamp; draw(); }
+    if (stamp - last >= 33) {
+      time += Math.min((stamp - last) / 1000, .05); last = stamp;
+      pointer.x += (pointer.tx - pointer.x) * .16;
+      pointer.y += (pointer.ty - pointer.y) * .16;
+      scene.style.setProperty('--rx', `${6 - pointer.y * 14}deg`);
+      scene.style.setProperty('--ry', `${-12 + pointer.x * 25}deg`);
+      draw();
+    }
     frame = requestAnimationFrame(animate);
   }
   function syncAnimation() { if (frame) cancelAnimationFrame(frame); frame = 0; last = performance.now(); draw(); if (!paused && onScreen && !document.hidden && ctx) frame = requestAnimationFrame(animate); }
@@ -111,12 +121,65 @@
   document.addEventListener('visibilitychange', syncAnimation);
   new IntersectionObserver(entries => { onScreen = entries[0].isIntersecting; syncAnimation(); }).observe(art);
   new ResizeObserver(resize).observe(art);
-  art.addEventListener('pointermove', event => {
-    if (paused || event.pointerType === 'touch') return;
-    const rect = art.getBoundingClientRect();
-    scene.style.setProperty('--rx', `${6 - (event.clientY - rect.top - rect.height / 2) * .018}deg`);
-    scene.style.setProperty('--ry', `${-12 + (event.clientX - rect.left - rect.width / 2) * .025}deg`);
+  const hero = document.querySelector('.hero');
+  const orb = document.querySelector('.pointer-orb');
+  const fine = matchMedia('(hover: hover) and (pointer: fine) and (min-width: 761px)');
+  const tilted = [...document.querySelectorAll('[data-tilt]')];
+  const clamp = value => Math.max(-1, Math.min(1, value));
+  let cursorFrame = 0, cursorX = 0, cursorY = 0;
+  const interactive = event => !paused && fine.matches && event.pointerType !== 'touch';
+  const resetCard = card => {
+    ['--tilt-x','--tilt-y','--spot-x','--spot-y','--glare'].forEach(name => card.style.removeProperty(name));
+  };
+  resetInteractions = () => {
+    pointer.x = pointer.y = pointer.tx = pointer.ty = 0;
+    scene.style.removeProperty('--rx'); scene.style.removeProperty('--ry');
+    hero.classList.remove('has-pointer');
+    ['--light-x','--light-y','--shine-x','--shine-y'].forEach(name => hero.style.removeProperty(name));
+    orb.classList.remove('visible','over-control');
+    if (cursorFrame) cancelAnimationFrame(cursorFrame);
+    cursorFrame = 0; tilted.forEach(resetCard);
+  };
+  document.addEventListener('pointermove', event => {
+    if (!interactive(event)) return;
+    cursorX = event.clientX; cursorY = event.clientY;
+    orb.classList.add('visible');
+    orb.classList.toggle('over-control', !!event.target.closest('a,button,summary'));
+    if (!cursorFrame) cursorFrame = requestAnimationFrame(() => {
+      cursorFrame = 0;
+      orb.style.transform = `translate3d(${cursorX}px,${cursorY}px,0) translate(-50%,-50%)`;
+    });
   }, {passive:true});
-  art.addEventListener('pointerleave', () => { scene.style.removeProperty('--rx'); scene.style.removeProperty('--ry'); });
+  document.documentElement.addEventListener('pointerleave', () => orb.classList.remove('visible'));
+  hero.addEventListener('pointermove', event => {
+    if (!interactive(event)) return;
+    const box = hero.getBoundingClientRect();
+    pointer.tx = clamp((event.clientX - box.left) / box.width * 2 - 1);
+    pointer.ty = clamp((event.clientY - box.top) / box.height * 2 - 1);
+    const x = `${(pointer.tx + 1) * 50}%`, y = `${(pointer.ty + 1) * 50}%`;
+    hero.style.setProperty('--light-x', x); hero.style.setProperty('--light-y', y);
+    hero.style.setProperty('--shine-x', x); hero.style.setProperty('--shine-y', y);
+    hero.classList.add('has-pointer');
+  }, {passive:true});
+  hero.addEventListener('pointerleave', () => {
+    pointer.tx = pointer.ty = 0; hero.classList.remove('has-pointer');
+  });
+  tilted.forEach(card => {
+    card.addEventListener('pointermove', event => {
+      if (!interactive(event)) return;
+      const box = card.getBoundingClientRect();
+      const x = clamp((event.clientX - box.left) / box.width * 2 - 1);
+      const y = clamp((event.clientY - box.top) / box.height * 2 - 1);
+      card.style.setProperty('--tilt-x', `${-y * 7}deg`);
+      card.style.setProperty('--tilt-y', `${x * 9}deg`);
+      card.style.setProperty('--spot-x', `${(x + 1) * 50}%`);
+      card.style.setProperty('--spot-y', `${(y + 1) * 50}%`);
+      card.style.setProperty('--glare', '1');
+    }, {passive:true});
+    card.addEventListener('pointerleave', () => resetCard(card));
+  });
+  fine.addEventListener('change', () => { resetInteractions(); syncAnimation(); });
+  document.addEventListener('visibilitychange', () => { if (document.hidden) resetInteractions(); });
+  updateMotion();
   resize(); syncAnimation();
 })();

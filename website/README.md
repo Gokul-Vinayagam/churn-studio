@@ -1,4 +1,4 @@
-# Churn Studio · Sky download website
+# Churn Studio · Interactive 3D download website
 
 A standalone white-and-sky-blue responsive download page. No framework build, package installation,
 external fonts, CDN, analytics or API keys. Uses CSS 3D transforms and a projected
@@ -6,7 +6,7 @@ external fonts, CDN, analytics or API keys. Uses CSS 3D transforms and a project
 
 ## Publish your folder
 
-1. Extract `Churn-Studio-Sky-Website.zip`.
+1. Extract `Churn-Studio-Interactive-Website.zip`.
 2. Put the verified `ChurnStudio.exe` beside `index.html`, keeping the exact name
    and capitalization. The EXE is deliberately NOT inside the website-only ZIP.
 3. Upload the contents of this folder to your static host, including `assets/`,
@@ -45,3 +45,12 @@ If you replace the EXE, update its size, checksum, and compatibility information
 in the page and checksum file. Never publish private customer databases/uploads.
 Do not add executable binaries to Git; keep them in this deployment folder only.
 The developer/browser tests live outside this public folder.
+
+## Interactive 3D edition
+
+Fine-pointer desktop users get a cursor light, decorative cursor halo, spring-smoothed
+hero parallax, a reactive particle sphere and tilt/glare on feature and creator cards.
+The native cursor stays visible. These effects never intercept clicks.
+Touch/narrow viewports keep the automatic decorative scene without hover controls.
+Pause motion and reduced-motion preferences reset and disable pointer animation.
+The creator profile uses a monogram, not a fabricated photo or invented credentials.

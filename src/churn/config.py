@@ -1,9 +1,10 @@
 """Central paths and environment configuration. No network services required."""
 import os
+import sys
 from pathlib import Path
 from dotenv import load_dotenv
 
-ROOT = Path(__file__).resolve().parents[2]
+ROOT = Path(getattr(sys, '_MEIPASS', Path(__file__).resolve().parents[2]))
 load_dotenv(ROOT / '.env')
 DATA = Path(os.getenv('CHURN_DATA_PATH', ROOT / 'data/raw/telco.csv'))
 MODELS = Path(os.getenv('CHURN_MODEL_DIR', ROOT / 'models'))

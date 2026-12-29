@@ -225,5 +225,17 @@
       "sha256": "711da3c138c024e80508a164187bf8468cbe48487fda59716dfd457a0b752429",
       "reason": "Replace machine-specific provenance paths with repository-relative paths or explicit redaction labels; preserve metrics and model artifacts."
     }
+  },
+  "authorized_desktop_changes": {
+    "app/main.py": {
+      "before_sha256": "ed3e06a84ba6dfb701c387e79701b6a4c147d6281e8d4d30a9603e6ec0a7f55a",
+      "sha256": "62e528339de58ffba2c9af042ac1dede75c8bacaf8e789328868ab63e269564b",
+      "reason": "User requested Windows single-file packaging, logo and unobtrusive attribution."
+    },
+    "src/churn/config.py": {
+      "before_sha256": "0cd54dea8ea2976e5eb88631047d66adb0f14ecb1efe9c885de3fcffc60e3549",
+      "sha256": "7a154c8c639f224f66e930e5182c293c9e8d93f6ce08759a17a1fb32c70fe978",
+      "reason": "User requested Windows single-file packaging, logo and unobtrusive attribution."
+    }
   }
 }
